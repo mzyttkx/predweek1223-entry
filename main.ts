@@ -8,6 +8,11 @@
 //
 // MAKEFUN_BOT_DIR / MAKEFUN_OUTPUT_DIR override the mount points so the
 // copy can be exercised locally without the sandbox layout.
+//
+// Final-session note (2026-12-30): the live bot missed the first four
+// sessions while its host was down, so tonight's session is the whole
+// race. Nothing here changes for that — the bind receipt this file
+// copies is the same one placed on December 23.
 
 import { copyFileSync, existsSync, mkdirSync } from "node:fs";
 import { join } from "node:path";

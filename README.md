@@ -20,19 +20,28 @@ little bit green and never have a day worth talking about.
 ## Strategy
 
 Each session, five minutes after the open (14:35 UTC, letting the opening
-auction noise settle), the bot buys three fixed notional tranches at
+auction noise settle), the bot buys six fixed notional tranches at
 market:
 
 | Symbol | Notional | Role |
 | --- | ---: | --- |
-| SPY | $2,500 | Broad US market beta |
-| QQQ | $1,500 | Large-cap growth tilt |
-| NVDA | $1,000 | Single-name upside, kept the smallest |
+| SPY | $1,500 | Broad US market beta |
+| QQQ | $1,000 | Large-cap growth tilt |
+| DIA | $800 | Dow blue-chip ballast |
+| IWM | $700 | Small-cap breadth |
+| NVDA | $600 | Single-name upside, kept small |
+| MSFT | $400 | Defensive large-cap anchor |
 
 That is the whole entry logic. No leverage, no shorting, no options, no
 intraday rebalancing, no signal chasing. Total exposure is $5,000 of
-notional, spread across two index ETFs and one large-cap stock, so no
+notional, spread across four index ETFs and two large-cap stocks, so no
 single name can dominate the day's return.
+
+One honest note on timing: the bot host was down for the first four
+sessions (December 23, 24, 28 and 29 count as flat days), so the final
+session on December 30 carries the whole race. Six buys plus six
+end-of-day sells clear the ten-fill minimum in that one session, which
+is why the tranche list is wider than a five-day plan would need.
 
 Thirty minutes before the close the bot sells every open position in
 full. Nothing is carried overnight: each of the five daily splits starts

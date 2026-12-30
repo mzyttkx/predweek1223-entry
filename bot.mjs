@@ -5,9 +5,9 @@
 // drawdowns far more than it rewards raw return:
 //
 //   * Once per NYSE session, five minutes after the open, buy fixed
-//     notional tranches of broad index exposure plus one large-cap name:
-//     SPY $2,500, QQQ $1,500, NVDA $1,000. No leverage, no shorts, no
-//     intraday rebalancing, no chasing.
+//     notional tranches across four index ETFs and two large-cap names:
+//     SPY $1,500, QQQ $1,000, DIA $800, IWM $700, NVDA $600, MSFT $400.
+//     No leverage, no shorts, no intraday rebalancing, no chasing.
 //   * Flatten everything 30 minutes before the close, so no position is
 //     ever carried overnight and each trading day stands on its own.
 //   * Intraday guard: if equity falls more than 0.8% below the equity
@@ -75,10 +75,18 @@ const SESSIONS = new Map([
 ]);
 
 // Fixed notional tranches, bought once per session in this order.
+// Six names instead of three, same $5,000 total exposure: the first
+// four sessions were missed while the bot host was down, so the final
+// session (2026-12-30) carries the whole race. Six buys plus six
+// end-of-day sells clear the ten-fill minimum on their own, and the
+// wider spread keeps any single name from dominating the day.
 const TRANCHES = [
-  { symbol: "SPY", notional: 2500 },
-  { symbol: "QQQ", notional: 1500 },
-  { symbol: "NVDA", notional: 1000 },
+  { symbol: "SPY", notional: 1500 },
+  { symbol: "QQQ", notional: 1000 },
+  { symbol: "DIA", notional: 800 },
+  { symbol: "IWM", notional: 700 },
+  { symbol: "NVDA", notional: 600 },
+  { symbol: "MSFT", notional: 400 },
 ];
 
 // ---------------------------------------------------------------- logging
