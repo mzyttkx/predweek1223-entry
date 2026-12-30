@@ -1,25 +1,19 @@
-// Northstar Week Steady — make.fun sandbox entrypoint.
+// Northstar Week Steady — sandbox entrypoint.
 //
-// The grading sandbox has no network and no secrets. Its only job here is
-// to hand the bind-by-receipt file to the scorer: copy PREDICTED.json from
-// the repository mount (/bot) into the output mount (/output), byte for
-// byte. The live trading bot (bot.mjs) runs outside the sandbox, on our
-// own machine, against the predicted.gg API.
+// The grading sandbox is offline and holds no secrets, so this file
+// has exactly one job: hand the bind-by-receipt file to the scorer by
+// copying PREDICTED.json from the repository mount (/bot) to the
+// output mount (/output), byte for byte. The live bot (bot.mjs) runs
+// outside the sandbox, on our own machine, against predicted.gg.
 //
-// MAKEFUN_BOT_DIR / MAKEFUN_OUTPUT_DIR override the mount points so the
-// copy can be exercised locally without the sandbox layout.
-//
-// Final-session note (2026-12-30): the live bot missed the first four
-// sessions while its host was down, so tonight's session is the whole
-// race. Nothing here changes for that — the bind receipt this file
-// copies is the same one placed on December 23.
+// MAKEFUN_BOT_DIR / MAKEFUN_OUTPUT_DIR override the mount points so
+// the copy can be exercised locally without the sandbox layout.
 
 import { copyFileSync, existsSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 
 const botDir: string = process.env.MAKEFUN_BOT_DIR ?? "/bot";
 const outputDir: string = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-
 const source: string = join(botDir, "PREDICTED.json");
 const destination: string = join(outputDir, "PREDICTED.json");
 
